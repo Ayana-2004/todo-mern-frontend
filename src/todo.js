@@ -22,7 +22,7 @@ export default function Todo() {
   }, []);
 
   const fetchTodos = () => {
-    fetch("http://localhost:5000/todos")
+    fetch("https://todo-mern-backend-yp71.onrender.com/todos")
       .then((res) => res.json())
       .then((data) => setTodos(data))
       .catch((err) => console.log(err));
@@ -35,7 +35,7 @@ export default function Todo() {
       return;
     }
 
-    fetch("http://localhost:5000/todos", {
+    fetch("https://todo-mern-backend-yp71.onrender.com/todos", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ title, description }),
@@ -53,7 +53,7 @@ export default function Todo() {
 
   // delete todo
   const handleDelete = (id) => {
-    fetch(`http://localhost:5000/todos/${id}`, {
+    fetch(`https://todo-mern-backend-yp71.onrender.com/todos/${id}`, {
       method: "DELETE",
     }).then(() => {
       setTodos(todos.filter((todo) => todo._id !== id)); // remove from list
@@ -69,7 +69,7 @@ export default function Todo() {
 
   // save edited todo
   const handleUpdate = (id) => {
-    fetch(`http://localhost:5000/todos/${id}`, {
+    fetch(`https://todo-mern-backend-yp71.onrender.com/todos/${id}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ title: editTitle, description: editDescription }),
